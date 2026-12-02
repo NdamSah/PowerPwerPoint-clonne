@@ -1,0 +1,59 @@
+<UserControl x:Class="PowerPointClone.NoyauFichier.RubanFichier.RubanFichier"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.InputBindings>
+        <KeyBinding Key="N" Modifiers="Control" Command="{Binding NouvellePresentationCommande}" />
+        <KeyBinding Key="O" Modifiers="Control" Command="{Binding OuvrirCommande}" />
+        <KeyBinding Key="S" Modifiers="Control" Command="{Binding EnregistrerCommande}" />
+        <KeyBinding Key="S" Modifiers="Control+Shift" Command="{Binding EnregistrerSousCommande}" />
+        <KeyBinding Key="P" Modifiers="Control" Command="{Binding ImprimerCommande}" />
+        <KeyBinding Key="W" Modifiers="Control" Command="{Binding FermerCommande}" />
+        <KeyBinding Key="Z" Modifiers="Control" Command="{Binding AnnulerCommande}" />
+        <KeyBinding Key="Y" Modifiers="Control" Command="{Binding RetablirCommande}" />
+        <KeyBinding Key="C" Modifiers="Control" Command="{Binding CopierCommande}" />
+        <KeyBinding Key="X" Modifiers="Control" Command="{Binding CouperCommande}" />
+        <KeyBinding Key="V" Modifiers="Control" Command="{Binding CollerCommande}" />
+    </UserControl.InputBindings>
+
+    <Border Background="#F3F3F3" Padding="20">
+        <DockPanel>
+            <TextBlock DockPanel.Dock="Top" Text="Fichier" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,4" />
+            <TextBlock DockPanel.Dock="Top" Text="{Binding Titre}" Foreground="#404040" Margin="0,0,0,16" />
+
+            <Border DockPanel.Dock="Bottom" Background="#E8E8E8" Padding="8" Margin="0,16,0,0">
+                <TextBlock Text="{Binding Message}" TextWrapping="Wrap" Foreground="#204060" />
+            </Border>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0,0,24,0">
+                    <Button Content="Nouveau         Ctrl+N" Command="{Binding NouvellePresentationCommande}" HorizontalContentAlignment="Left" Padding="10,8" Margin="0,0,0,4" />
+                    <Button Content="Ouvrir          Ctrl+O" Command="{Binding OuvrirCommande}" HorizontalContentAlignment="Left" Padding="10,8" Margin="0,0,0,4" />
+                    <Button Content="Enregistrer     Ctrl+S" Command="{Binding EnregistrerCommande}" HorizontalContentAlignment="Left" Padding="10,8" Margin="0,0,0,4" />
+                    <Button Content="Enregistrer sous Ctrl+Maj+S" Command="{Binding EnregistrerSousCommande}" HorizontalContentAlignment="Left" Padding="10,8" Margin="0,0,0,4" />
+                    <Button Content="Exporter en SVG" Command="{Binding ExporterCommande}" HorizontalContentAlignment="Left" Padding="10,8" Margin="0,0,0,4" />
+                    <Button Content="Imprimer        Ctrl+P" Command="{Binding ImprimerCommande}" HorizontalContentAlignment="Left" Padding="10,8" Margin="0,0,0,4" />
+                    <Button Content="Sauvegarde automatique" Command="{Binding SauvegardeAutomatiqueCommande}" HorizontalContentAlignment="Left" Padding="10,8" Margin="0,0,0,4" />
+                    <Button Content="Récupérer la dernière sauvegarde" Command="{Binding RecupererSauvegardeCommande}" HorizontalContentAlignment="Left" Padding="10,8" Margin="0,0,0,4" />
+                    <Button Content="Fermer          Ctrl+W" Command="{Binding FermerCommande}" HorizontalContentAlignment="Left" Padding="10,8" Margin="0,0,0,4" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="Modifier" FontWeight="SemiBold" Margin="0,0,0,8" />
+                    <Button Content="Annuler   Ctrl+Z" Command="{Binding AnnulerCommande}" HorizontalContentAlignment="Left" Padding="10,8" Margin="0,0,0,4" />
+                    <Button Content="Rétablir  Ctrl+Y" Command="{Binding RetablirCommande}" HorizontalContentAlignment="Left" Padding="10,8" Margin="0,0,0,4" />
+                    <Button Content="Copier    Ctrl+C" Command="{Binding CopierCommande}" HorizontalContentAlignment="Left" Padding="10,8" Margin="0,0,0,4" />
+                    <Button Content="Couper    Ctrl+X" Command="{Binding CouperCommande}" HorizontalContentAlignment="Left" Padding="10,8" Margin="0,0,0,4" />
+                    <Button Content="Coller    Ctrl+V" Command="{Binding CollerCommande}" HorizontalContentAlignment="Left" Padding="10,8" Margin="0,0,0,4" />
+
+                    <TextBlock Text="Récents" FontWeight="SemiBold" Margin="0,16,0,4" />
+                    <ListBox ItemsSource="{Binding Recents}" Height="140" />
+                </StackPanel>
+            </Grid>
+        </DockPanel>
+    </Border>
+</UserControl>
